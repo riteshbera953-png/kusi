@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Happy Birthday SAHAZADI (Lucki) 👸🏻</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div id="hearts-container"></div>
+
+  <!-- 🎬 INTRO (0) -->
+  <section id="intro" class="screen active">
+    <div class="intro-content">
+      <h1 class="glow">Hey <span class="name">Lucki</span> 👸🏻</h1>
+      <p class="subtitle">Amar pokkhe ekta choto surprise ache tor jonno...</p>
+      <button class="btn-main" onclick="startJourney()">🎁 Surprise Kholo</button>
+    </div>
+  </section>
+
+  <!-- 🎂 HERO (1) — secret cake tap -->
+  <section id="hero" class="screen">
+    <div class="hero-content">
+      <h2 class="birthday-title">Happy Birthday</h2>
+      <h1 class="big-name">SAHAZADI</h1>
+      <p class="tagline">Amar jiboner sobcheye sundor chapter — Lucki 💕</p>
+      <div class="cake" id="secretCake" onclick="tapCake()">🎂</div>
+      <p class="tap-hint" id="tapHint">Cake ta 3 bar tap koro 👀</p>
+      <p class="secret-msg" id="secretMsg"></p>
+      <button class="btn-main" onclick="showScreen(2)">Next →</button>
+    </div>
+  </section>
+
+  <!-- 💌 LOVE LETTER (2) -->
+  <section id="letter" class="screen">
+    <div class="letter-card">
+      <h2>💌 Amar Chithi Lucki'r Jonno</h2>
+      <p id="typewriter"></p>
+      <button class="btn-main" onclick="showScreen(3)">Next →</button>
+    </div>
+  </section>
+
+  <!-- 📸 GALLERY (3) — 12 photos -->
+  <section id="gallery" class="screen">
+    <h2 class="section-title">📸 Amar Priyo Smriti Gulo</h2>
+    <div class="gallery-grid">
+      <div class="photo-card"><img src="photos/photo1.jpg" alt="Memory 1"></div>
+      <div class="photo-card"><img src="photos/photo2.jpg" alt="Memory 2"></div>
+      <div class="photo-card"><img src="photos/photo3.jpg" alt="Memory 3"></div>
+      <div class="photo-card"><img src="photos/photo4.jpg" alt="Memory 4"></div>
+      <div class="photo-card"><img src="photos/photo5.jpg" alt="Memory 5"></div>
+      <div class="photo-card"><img src="photos/photo6.jpg" alt="Memory 6"></div>
+      <div class="photo-card"><img src="photos/photo7.jpg" alt="Memory 7"></div>
+      <div class="photo-card"><img src="photos/photo8.jpg" alt="Memory 8"></div>
+      <div class="photo-card"><img src="photos/photo9.jpg" alt="Memory 9"></div>
+      <div class="photo-card"><img src="photos/photo10.jpg" alt="Memory 10"></div>
+      <div class="photo-card"><img src="photos/photo11.jpg" alt="Memory 11"></div>
+      <div class="photo-card"><img src="photos/photo12.jpg" alt="Memory 12"></div>
+    </div>
+    <button class="btn-main" onclick="showScreen(4)">Next →</button>
+  </section>
+
+  <!-- ❤️ REASONS (4) -->
+  <section id="reasons" class="screen">
+    <h2 class="section-title">❤️ Kano Ami Lucki Ke Bhalobasi</h2>
+    <div class="reason-box" id="reasonBox">
+      <p id="reasonText">Click the button below 💕</p>
+    </div>
+    <div class="btn-row">
+      <button class="btn-main" onclick="nextReason()">Next Reason →</button>
+      <button class="btn-main btn-alt" onclick="showScreen(5)">Next Page →</button>
+    </div>
+  </section>
+
+  <!-- 🎉 FINAL (5) -->
+  <section id="final" class="screen">
+    <div class="final-content">
+      <h1 class="glow">🎉 Happy Birthday, Lucki 🎉</h1>
+      <p class="final-text">Toke ami onek bhalobasi. Ei bochor tor sob sopno purno hok. Tui sobcheye sundor manush ta — amar SAHAZADI. 💖</p>
+      <button class="btn-main" onclick="thankYou()">Thank You 💖</button>
+      <p id="thankMsg" class="thank-msg"></p>
+    </div>
+  </section>
+
+  <!-- Admin editor: open with the gear button -->
+  <button id="adminToggle" class="admin-toggle" type="button" aria-label="Open admin editor">⚙️</button>
+  <aside id="adminPanel" class="admin-panel" aria-hidden="true">
+    <div class="admin-header"><h2>Website Editor</h2><button id="adminClose" type="button" aria-label="Close">✕</button></div>
+    <p class="admin-note">Edit the content below. Changes are saved on this browser/device only.</p>
+    <label>Recipient / name<input id="editName" type="text"></label>
+    <label>Intro message<input id="editIntro" type="text"></label>
+    <label>Birthday heading<input id="editBirthday" type="text"></label>
+    <label>Tagline<input id="editTagline" type="text"></label>
+    <label>Secret message<textarea id="editSecret" rows="2"></textarea></label>
+    <label>Cake tap hint<input id="editCakeHint" type="text"></label>
+    <label>Letter section heading<input id="editLetterHeading" type="text"></label>
+    <label>Gallery section heading<input id="editGalleryHeading" type="text"></label>
+    <label>Reasons section heading<input id="editReasonsHeading" type="text"></label>
+    <label>Love letter<textarea id="editLetter" rows="6"></textarea></label>
+    <label>Reasons (one per line)<textarea id="editReasons" rows="6"></textarea></label>
+    <label>Final screen heading<input id="editFinalHeading" type="text"></label>
+    <label>Final message<textarea id="editFinal" rows="3"></textarea></label>
+    <label>Thank-you message<input id="editThanks" type="text"></label>
+    <label>Gallery photos (select up to 12 images; selecting a new set replaces the old set)<input id="editPhotos" type="file" accept="image/*" multiple></label>
+    <label>Background music (MP3/audio; selecting a file replaces current music)<input id="editMusic" type="file" accept="audio/*"></label>
+    <div class="admin-actions"><button id="saveAdmin" type="button">Save changes</button><button id="resetAdmin" type="button">Reset defaults</button></div>
+    <p id="adminStatus" role="status" aria-live="polite"></p>
+  </aside>
+
+  <audio id="bgMusic" loop preload="auto">
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="nav-dots" id="navDots"></div>
+
+  <script src="script.js"></script>
+</body>
+  </html>
